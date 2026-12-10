@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-062848-F5FD-KravitzNonhookChromaticSchurCoefficients",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For every partition $\\lambda$ of a positive integer $n$ whose second largest part satisfies $\\lambda_2\\ge 2$, does there exist an undirected simple graph $G$ on $n$ vertices such that the coefficient $[s_\\lambda]X_G$ of $s_\\lambda$ in the ordinary chromatic symmetric function $X_G$ is strictly negative?",
+          "title": "Kravitz’s nonhook chromatic Schur coefficient question",
+          "value": "Together with Kaliszewski’s hook result, an affirmative answer classifies the Schur indices that have nonnegative coefficients in the chromatic symmetric function of every finite graph."
+        },
+        "zh": {
+          "statement": "对任意正整数 $n$ 和任意满足第二大部分 $\\lambda_2\\ge 2$ 的 $n$ 的分拆 $\\lambda$，是否存在一个具有 $n$ 个顶点的无向简单图 $G$，使得普通色对称函数 $X_G$ 的 Schur 基展开中，$s_\\lambda$ 的系数 $[s_\\lambda]X_G$ 严格为负？",
+          "title": "Kravitz 的非钩形分拆色对称函数 Schur 系数问题",
+          "value": "肯定答案与 Kaliszewski 的钩形分拆结果合在一起，可以完整刻画哪些 Schur 基指标在每个有限图的色对称函数中都具有非负系数。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Noah Kravitz"
+        ],
+        "locator": "§1.2, “Further questions,” p. 2, third paragraph. “The problem for non-hook partitions remains open.”",
+        "path": "README.md",
+        "prior_credit": "Kravitz records the nonhook Schur question as open in v2. Kaliszewski proved universal nonnegativity at hook indices. TrureTuring’s fixed theorem gives a connected complete multipartite witness for every nonhook partition and proves negativity at every finite palette of sufficient size.",
+        "revision": "3f62b41aaf3bc68f98440dd969a88f531ba5a689",
+        "sha256": "923398e901650fc0a42a7294834638ede18e619302ae16f79d6aaab061a25bff"
+      },
+      "state": "preparing",
+      "target_digest": "cbb12f241186f63267f0aa0bccd2ba2ab4649aebd5f5474ab44e4385097ccb66"
+    }
+  }
 }
