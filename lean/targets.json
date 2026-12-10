@@ -24,6 +24,30 @@
           "value": "肯定答案与 Kaliszewski 的钩形分拆结果合在一起，可以完整刻画哪些 Schur 基指标在每个有限图的色对称函数中都具有非负系数。"
         }
       },
+      "review": {
+        "boundary_cases": "The missing-second-part default excludes partitions shorter than two and the premise implies n at least four. A zero coefficient fails the strict conclusion. Equal parts are allowed and the staircase makes their shifted exponents strictly decreasing.",
+        "correspondence": {
+          "conclusion": "At the given partition index, the ordinary chromatic symmetric function of the selected graph has a Schur coefficient strictly below zero.",
+          "correspondence": "The sorted parts list fixes the palette length and each entry of the exponent vector. Proper Fin m colorings enumerate exactly the surviving monomials. The descending Vandermonde and shifted exponent extract the coefficient at the same Schur index with the same sign.",
+          "definitions": "Section 1.1 defines X(G) as the sum of monomials of proper positive-integer colorings and calls a partition a hook if at most one part exceeds one. The frozen target computes the ordinary Schur coefficient by first specializing to the number of parts and then extracting an alternant coefficient.",
+          "hypotheses": "The partition has positive parts summing to the given size. After sorting in weakly decreasing order, its second part must be at least two. The existential graph has exactly that many vertices and is a finite simple graph.",
+          "reviewer": "site-review-fWYwCDe3tCDXmsrG_M2mFZBGx_J06J_3R19I_WPYxUY",
+          "scope": "The frozen affirmative proposition is the unrestricted individual-index Schur question from §1.2, paragraph 3. The set and pair questions, the questions about restricted graph classes and the rooted Tutte-type questions have separate source coordinates.",
+          "source_statement": "Kravitz poses the nonhook problem in the third paragraph of §1.2, p. 2 of arXiv:2606.10176v2. The surrounding discussion asks which indices can occur with a negative coefficient, so the affirmative proposition quantifies over a partition and seeks a graph for that partition."
+        },
+        "dependencies": "Kravitz §1.1 and §1.2 fix the problem and its ordinary chromatic function. The tableau specialization and bialternant identity justify the coefficient correspondence. The frozen target imports Mathlib and the pinned TrureTuring declaration is the separate proof reference.",
+        "domains": "The target uses natural sizes, Mathlib partitions, finite simple graphs and polynomials over the integers. Proper color labels in the specialized polynomial are indexed by Fin m.",
+        "evidence": {
+          "audit_sha256": "84d9b7f61d2acdf44f05fbf06f300927bd72c70e041483afd31e0638ffec4abf",
+          "owner_pull_request": 1,
+          "proposal_sha256": "6a04fc81210b352728955f935865ee26daf8ee364498fd81b99bd71e880b7fc4"
+        },
+        "nonvacuity": "The partition (2, 2) is an eligible index and the graph domain contains finite simple graphs with exactly four vertices. The target requires actual negativity at that index.",
+        "preparer": "site-publication-3f62b41aaf3bc68f98440dd969a88f531ba5a689",
+        "reviewer": "site-review-fWYwCDe3tCDXmsrG_M2mFZBGx_J06J_3R19I_WPYxUY",
+        "source_sha256": "923398e901650fc0a42a7294834638ede18e619302ae16f79d6aaab061a25bff",
+        "target_digest": "cbb12f241186f63267f0aa0bccd2ba2ab4649aebd5f5474ab44e4385097ccb66"
+      },
       "source": {
         "authors": [
           "Noah Kravitz"
@@ -34,7 +58,7 @@
         "revision": "3f62b41aaf3bc68f98440dd969a88f531ba5a689",
         "sha256": "923398e901650fc0a42a7294834638ede18e619302ae16f79d6aaab061a25bff"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "cbb12f241186f63267f0aa0bccd2ba2ab4649aebd5f5474ab44e4385097ccb66"
     }
   }
