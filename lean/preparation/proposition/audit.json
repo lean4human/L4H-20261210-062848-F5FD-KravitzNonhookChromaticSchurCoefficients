@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "A missing second part has default value zero and fails the test. Two parts of size at least two force n to be at least four, so the extra Lean sizes below one add no obligation.",
+      "clause": "partition-and-nonhook",
+      "conclusion": "Every partition satisfying the second-part test is passed to the same existential assertion about a graph and its strictly negative coefficient.",
+      "definitions": "Nat.Partition encodes positive parts with sum n. Sorting the multiset produces the weakly decreasing list used in the manuscript.",
+      "dependencies": "Mathlib supplies Nat.Partition, multiset sorting and List.getD. Its finite list representation and the manuscript order determine exactly the same second part.",
+      "hypotheses": "Kravitz defines hooks by having at most one part greater than one. At zero-based index 1 the sorted list therefore has an entry of at least two exactly for nonhook partitions.",
+      "nonvacuity": "The partition (2, 2) of four satisfies the test. Equal largest parts remain admissible because the ordering is weakly decreasing.",
+      "quantifiers": "The first two binders range over every natural size and every Mathlib partition of that size before any witness is chosen.",
+      "scope_and_credit": "The hook definition is in Kravitz §1.1. The nonhook Schur question is posed in §1.2 and the complementary hook nonnegativity is credited there to Kaliszewski.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For an eligible partition, the two parts of size at least two force at least four vertices and a palette of at least two variables.",
+      "clause": "graph-witness",
+      "conclusion": "The vertex count is conjoined with strict negativity for this same graph and this same partition index.",
+      "definitions": "List.ofFn parts equals the entire sorted partition, which fixes both m and the values of parts. Fintype supplies a finite vertex set and SimpleGraph is undirected and loopless.",
+      "dependencies": "Finite simple graphs may be represented on a finite Lean type, including Fin n after relabeling. Relabeling preserves the proper colorings and the chromatic symmetric function.",
+      "hypotheses": "The witness must have exactly n vertices. The manuscript and the Lean assertion permit all finite simple graphs of that order.",
+      "nonvacuity": "The cardinality condition can be met on Fin n for each n. The requirement on the Schur coefficient restricts which graph on a finite vertex set is a witness.",
+      "quantifiers": "The vertex type, finite vertex enumeration and simple graph are chosen after the partition. A witness may depend on the full partition.",
+      "scope_and_credit": "Kravitz seeks a graph for each index. The connected complete multipartite graph in TrureTuring is one choice of witness within this full graph class.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A graph with no proper coloring in the palette has the zero specialization. A coloring using a color after the m-th contributes zero after specialization.",
+      "clause": "ordinary-chromatic-specialization",
+      "conclusion": "The sum defining kravitzChromaticPolynomial is exactly the specialization P, with integer coefficients counting the multiplicities of its coloring monomials.",
+      "definitions": "Subtracting one from the surviving color labels identifies them with Fin m. The exponent at each color is the number of vertices of that color, and the coloring contributes a monomial of weight one.",
+      "dependencies": "The proper-coloring formula is in Kravitz §1.1. Mathlib supplies Coloring, finite counts and MvPolynomial.monomial for its integer-polynomial specialization.",
+      "hypotheses": "Properness requires distinct colors at the endpoints of every edge. The finite vertex type permits the exponent counts and the sum over the finite palette.",
+      "nonvacuity": "On any edgeless graph a constant coloring in a nonempty palette is proper, so the construction can retain monomials of positive total degree.",
+      "quantifiers": "The manuscript ranges over all proper positive-integer colorings. After setting variables after the m-th to zero, exactly the proper colorings with labels from 1 through m survive.",
+      "scope_and_credit": "The ordinary chromatic symmetric function is credited to Stanley in Kravitz §1.1. The finite-variable polynomial represents its specialization used in the frozen formalization.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The chosen partition has length exactly m and survives. The staircase ends in zero, and adding it to weakly decreasing parts makes all the exponents strictly decreasing even when some parts are equal.",
+      "clause": "schur-coefficient-extraction",
+      "conclusion": "Multiplication by the determinant changes each surviving Schur basis function to its alternant. Its decreasing shifted exponent comes from the identity permutation with sign plus one. Distinct partitions have distinct decreasing shifted exponents, so extraction returns the original scalar.",
+      "definitions": "The determinant has row i and column j entry x_j raised to m minus i in one-based indexing. With zero-based Fin indices the identical staircase is m minus one minus i.val.",
+      "dependencies": "The ordinary coefficient correspondence uses the tableau specialization and bialternant identity as in Tamvakis, equation (1) and §3.2 equation (24). The Lean expression uses Mathlib determinant, polynomial multiplication and coeff.",
+      "hypotheses": "After specialization a Schur function of length greater than m vanishes by the column condition in its tableau formula. Pad shorter partitions by zero to form their m-entry vectors.",
+      "nonvacuity": "For (2, 2) the staircase is (1, 0), the determinant is x₁ minus x₂ and the chosen exponent is (3, 2). The ordered monomial of that alternant has positive unit coefficient.",
+      "quantifiers": "For each fixed graph and partition, m is the length of that partition. Coefficient extraction selects one exponent vector from the specialized symmetric polynomial.",
+      "scope_and_credit": "The classical Schur identities justify the comparison to ordinary symmetric functions. The frozen Lean target states the required strict sign for the extracted integer coefficient.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A zero coefficient fails the strict comparison. Hooks, including partitions with no second part, fall outside the implication premise.",
+      "clause": "strict-negativity",
+      "conclusion": "The Lean comparison uses strict less-than zero. That inequality is the affirmative answer to the negative-coefficient question posed in the third paragraph of §1.2.",
+      "definitions": "The compared integer is the ordinary Schur coefficient at the same partition by the specialization and descending-alternant calculation.",
+      "dependencies": "The target uses Mathlib integer order. The separately pinned TrureTuring result has the identical nonhook premise and proves strict negativity at the partition-length cutoff.",
+      "hypotheses": "The partition has second part at least two and the graph is a finite simple graph with the exact partition size as its vertex count.",
+      "nonvacuity": "For the smallest eligible partition (2, 2), the conclusion requires a four-vertex witness with a genuinely negative coefficient.",
+      "quantifiers": "For each eligible partition the asserted inequality concerns the single graph and coefficient selected by the existential binders.",
+      "scope_and_credit": "Kravitz records the question as open in the fixed paper. Kaliszewski established hook nonnegativity and the fixed TrureTuring theorem supplies the affirmative nonhook witnesses.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "6a04fc81210b352728955f935865ee26daf8ee364498fd81b99bd71e880b7fc4",
+  "repository": "lean4human/L4H-20261210-062848-F5FD-KravitzNonhookChromaticSchurCoefficients",
+  "reviewer_operation": "site-review-fWYwCDe3tCDXmsrG_M2mFZBGx_J06J_3R19I_WPYxUY",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The five clauses account for every part of the frozen original statement and definitions. Section 1.1 supplies the proper-coloring formula, homogeneity by graph order and the definition of hooks. Section 1.2 paragraph 3 supplies the individual nonhook-index Schur question when read with the preceding discussion of negative indices. The sorted partition, exact vertex count, color specialization, Vandermonde coefficient and strict inequality cover the original quantifiers and conclusion. The other questions in §1.2 and §2.4 each have separate paper coordinates.",
+  "source_digest": "923398e901650fc0a42a7294834638ede18e619302ae16f79d6aaab061a25bff",
+  "target_id": "proposition"
+}

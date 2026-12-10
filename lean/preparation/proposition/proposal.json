@@ -1,0 +1,99 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For every partition $\\lambda$ of a positive integer $n$ whose second largest part satisfies $\\lambda_2\\ge 2$",
+      "id": "partition-and-nonhook",
+      "lean_fragment": "∀ (n : ℕ) (partition : Nat.Partition n),\n    2 ≤ (partition.parts.sort (· ≥ ·)).getD 1 0 →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "does there exist an undirected simple graph $G$ on $n$ vertices",
+      "id": "graph-witness",
+      "lean_fragment": "∃ (m : ℕ) (parts : Fin m → ℕ),\n        List.ofFn parts = partition.parts.sort (· ≥ ·) ∧\n          ∃ (V : Type) (vertices : Fintype V) (G : SimpleGraph V),\n            @Fintype.card V vertices = n",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The ordinary chromatic symmetric function is $X_G=\\sum_\\chi\\prod_{v\\in V(G)}x_{\\chi(v)}$, where $\\chi$ runs over proper vertex colorings with positive-integer colors. In Lean, set $m=\\ell(\\lambda)$ and let $P$ be the specialization of $X_G$ to the first $m$ variables.",
+      "id": "ordinary-chromatic-specialization",
+      "lean_fragment": "private noncomputable def kravitzColoringExponent {V : Type} [Fintype V] {m : ℕ}\n    (G : SimpleGraph V) (c : G.Coloring (Fin m)) : Fin m →₀ ℕ :=\n  open Classical in\n  Finsupp.equivFunOnFinite.symm fun i => (univ.filter fun v : V => c v = i).card\n\n/-- Specializing to the first `m` variables retains the proper colorings in those colors. -/\nnoncomputable def kravitzChromaticPolynomial {V : Type} [Fintype V]\n    (G : SimpleGraph V) (m : ℕ) : MvPolynomial (Fin m) ℤ :=\n  ∑ c : G.Coloring (Fin m), monomial (kravitzColoringExponent G c) 1",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The coefficient $[s_\\lambda]X_G$ equals the coefficient of $\\prod_{i=1}^m x_i^{\\lambda_i+m-i}$ in $\\det(x_j^{m-i})_{1\\le i,j\\le m}\\,P$. Schur functions indexed by partitions with more than $m$ parts vanish under specialization. After multiplication by the determinant, each remaining Schur term becomes an alternant whose unique strictly decreasing exponent vector has coefficient $1$. Those vectors are distinct across partitions.",
+      "id": "schur-coefficient-extraction",
+      "lean_fragment": "let staircase (i : Fin m) := m - 1 - i.val\n  let vandermonde :=\n    (Matrix.of fun i j => (X j : MvPolynomial (Fin m) ℤ) ^ staircase i).det\n  (vandermonde * p).coeff (Finsupp.equivFunOnFinite.symm (fun i => parts i + staircase i))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "such that the coefficient $[s_\\lambda]X_G$ of $s_\\lambda$ in the ordinary chromatic symmetric function $X_G$ is strictly negative?",
+      "id": "strict-negativity",
+      "lean_fragment": "kravitzSchurCoefficient (@kravitzChromaticPolynomial V vertices G m) parts < 0",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-3f62b41aaf3bc68f98440dd969a88f531ba5a689",
+  "reading": {
+    "en": {
+      "contribution": "The target formalizes the individual-index assertion. It uses proper colorings in the first variables and descending alternant coefficient extraction to express the ordinary Schur coefficient.",
+      "credit": "Noah Kravitz records the question in §1.2, p. 2 of arXiv:2606.10176v2. He credits the hook result to R. Kaliszewski. TrureTuring supplies the affirmative nonhook result at revision 1161e97e2525bf5f234321685d4420c8c52f30a4.",
+      "motivation": "Kaliszewski established nonnegativity at hook indices. Finding a negative coefficient witness for each nonhook index completes the classification of universally nonnegative chromatic Schur indices.",
+      "statement": "For every partition $\\lambda$ of a positive integer $n$ whose second largest part satisfies $\\lambda_2\\ge 2$, does there exist an undirected simple graph $G$ on $n$ vertices such that the coefficient $[s_\\lambda]X_G$ of $s_\\lambda$ in the ordinary chromatic symmetric function $X_G$ is strictly negative?",
+      "title": "Kravitz’s nonhook chromatic Schur coefficient question"
+    },
+    "zh": {
+      "contribution": "冻结目标逐个量化非钩形分拆。它通过有限颜色的正常着色和降序交错式的单项式系数来表达普通色对称函数的 Schur 系数。",
+      "credit": "Noah Kravitz 在 arXiv:2606.10176v2 第 2 页第 1.2 节记载该问题，并将钩形情形的非负性归功于 R. Kaliszewski。TrureTuring 在固定提交 1161e97e2525bf5f234321685d4420c8c52f30a4 给出了非钩形分拆的肯定解答。",
+      "motivation": "Kaliszewski 已证明钩形分拆对应的系数普遍非负。给每个非钩形分拆找出一个系数严格为负的图，就可以完成普遍非负的色对称函数 Schur 指标的分类。",
+      "statement": "对任意正整数 $n$ 和任意满足第二大部分 $\\lambda_2\\ge 2$ 的 $n$ 的分拆 $\\lambda$，是否存在一个具有 $n$ 个顶点的无向简单图 $G$，使得普通色对称函数 $X_G$ 的 Schur 基展开中，$s_\\lambda$ 的系数 $[s_\\lambda]X_G$ 严格为负？",
+      "title": "Kravitz 的非钩形分拆色对称函数 Schur 系数问题"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-062848-F5FD-KravitzNonhookChromaticSchurCoefficients",
+  "review_scope": {
+    "boundary_cases": "The missing-second-part default excludes partitions shorter than two and the premise implies n at least four. A zero coefficient fails the strict conclusion. Equal parts are allowed and the staircase makes their shifted exponents strictly decreasing.",
+    "correspondence": {
+      "conclusion": "At the given partition index, the ordinary chromatic symmetric function of the selected graph has a Schur coefficient strictly below zero.",
+      "correspondence": "The sorted parts list fixes the palette length and each entry of the exponent vector. Proper Fin m colorings enumerate exactly the surviving monomials. The descending Vandermonde and shifted exponent extract the coefficient at the same Schur index with the same sign.",
+      "definitions": "Section 1.1 defines X(G) as the sum of monomials of proper positive-integer colorings and calls a partition a hook if at most one part exceeds one. The frozen target computes the ordinary Schur coefficient by first specializing to the number of parts and then extracting an alternant coefficient.",
+      "hypotheses": "The partition has positive parts summing to the given size. After sorting in weakly decreasing order, its second part must be at least two. The existential graph has exactly that many vertices and is a finite simple graph.",
+      "reviewer": "site-review-fWYwCDe3tCDXmsrG_M2mFZBGx_J06J_3R19I_WPYxUY",
+      "scope": "The frozen affirmative proposition is the unrestricted individual-index Schur question from §1.2, paragraph 3. The set and pair questions, the questions about restricted graph classes and the rooted Tutte-type questions have separate source coordinates.",
+      "source_statement": "Kravitz poses the nonhook problem in the third paragraph of §1.2, p. 2 of arXiv:2606.10176v2. The surrounding discussion asks which indices can occur with a negative coefficient, so the affirmative proposition quantifies over a partition and seeks a graph for that partition."
+    },
+    "dependencies": "Kravitz §1.1 and §1.2 fix the problem and its ordinary chromatic function. The tableau specialization and bialternant identity justify the coefficient correspondence. The frozen target imports Mathlib and the pinned TrureTuring declaration is the separate proof reference.",
+    "domains": "The target uses natural sizes, Mathlib partitions, finite simple graphs and polynomials over the integers. Proper color labels in the specialized polynomial are indexed by Fin m.",
+    "nonvacuity": "The partition (2, 2) is an eligible index and the graph domain contains finite simple graphs with exactly four vertices. The target requires actual negativity at that index.",
+    "preparer": "site-publication-3f62b41aaf3bc68f98440dd969a88f531ba5a689",
+    "reviewer": "site-review-fWYwCDe3tCDXmsrG_M2mFZBGx_J06J_3R19I_WPYxUY",
+    "source_sha256": "923398e901650fc0a42a7294834638ede18e619302ae16f79d6aaab061a25bff",
+    "target_digest": "cbb12f241186f63267f0aa0bccd2ba2ab4649aebd5f5474ab44e4385097ccb66"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Noah Kravitz"
+    ],
+    "locator": "§1.2, “Further questions,” p. 2, third paragraph. “The problem for non-hook partitions remains open.”",
+    "path": "README.md",
+    "prior_credit": "Kravitz records the nonhook Schur question as open in v2. Kaliszewski proved universal nonnegativity at hook indices. TrureTuring’s fixed theorem gives a connected complete multipartite witness for every nonhook partition and proves negativity at every finite palette of sufficient size.",
+    "revision": "3f62b41aaf3bc68f98440dd969a88f531ba5a689",
+    "sha256": "923398e901650fc0a42a7294834638ede18e619302ae16f79d6aaab061a25bff"
+  },
+  "source_digest": "923398e901650fc0a42a7294834638ede18e619302ae16f79d6aaab061a25bff",
+  "sources": {
+    "README.md": {
+      "sha256": "923398e901650fc0a42a7294834638ede18e619302ae16f79d6aaab061a25bff"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Algebra.MvPolynomial.Basic\nimport Mathlib.Combinatorics.Enumerative.Partition.Basic\nimport Mathlib.Combinatorics.SimpleGraph.Coloring.Vertex\nimport Mathlib.Data.List.GetD\nimport Mathlib.LinearAlgebra.Vandermonde\n\nopen Finset MvPolynomial\nopen scoped BigOperators\n\nprivate noncomputable def kravitzColoringExponent {V : Type} [Fintype V] {m : ℕ}\n    (G : SimpleGraph V) (c : G.Coloring (Fin m)) : Fin m →₀ ℕ :=\n  open Classical in\n  Finsupp.equivFunOnFinite.symm fun i => (univ.filter fun v : V => c v = i).card\n\n/-- Specializing to the first `m` variables retains the proper colorings in those colors. -/\nnoncomputable def kravitzChromaticPolynomial {V : Type} [Fintype V]\n    (G : SimpleGraph V) (m : ℕ) : MvPolynomial (Fin m) ℤ :=\n  ∑ c : G.Coloring (Fin m), monomial (kravitzColoringExponent G c) 1\n\n/-- The descending Vandermonde turns each Schur polynomial into its alternant. -/\nnoncomputable def kravitzSchurCoefficient {m : ℕ}\n    (p : MvPolynomial (Fin m) ℤ) (parts : Fin m → ℕ) : ℤ :=\n  let staircase (i : Fin m) := m - 1 - i.val\n  let vandermonde :=\n    (Matrix.of fun i j => (X j : MvPolynomial (Fin m) ℤ) ^ staircase i).det\n  (vandermonde * p).coeff (Finsupp.equivFunOnFinite.symm (fun i => parts i + staircase i))\n\n/-- Each nonhook partition has a graph with a negative chromatic Schur coefficient. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (n : ℕ) (partition : Nat.Partition n),\n    2 ≤ (partition.parts.sort (· ≥ ·)).getD 1 0 →\n      ∃ (m : ℕ) (parts : Fin m → ℕ),\n        List.ofFn parts = partition.parts.sort (· ≥ ·) ∧\n          ∃ (V : Type) (vertices : Fintype V) (G : SimpleGraph V),\n            @Fintype.card V vertices = n ∧\n              kravitzSchurCoefficient (@kravitzChromaticPolynomial V vertices G m) parts < 0\n",
+    "state": "preparing",
+    "target_digest": "cbb12f241186f63267f0aa0bccd2ba2ab4649aebd5f5474ab44e4385097ccb66"
+  },
+  "target_id": "proposition"
+}
